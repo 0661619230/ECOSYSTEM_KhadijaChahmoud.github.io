@@ -139,9 +139,10 @@ A connection to home, Moroccan talent, local businesses, and creative opportunit
 
 <div align="center">
   <a href="https://github.com/KhadijaChahmoud">
-    <img src="public/assets/github-contribution-stats.svg" width="760" alt="Live GitHub contribution activity for KhadijaChahmoud" />
+    <img src="public/assets/github-contribution-stats.svg" width="760" alt="Daily GitHub contribution activity for KhadijaChahmoud" />
   </a>
 </div>
+The chart is generated from GitHub's contribution calendar and refreshed daily.
 
 ## 📲 Connect with me
 
