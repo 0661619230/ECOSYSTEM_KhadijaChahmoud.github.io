@@ -39,6 +39,13 @@ It should communicate a feeling, create recognition, build trust, and give peopl
 
 ---
 
+## Stories and field notes
+
+The responsive [`blog.html`](./blog.html) page contains original articles on
+creative publishing and content planning, with category browsing and search.
+
+---
+
 ## 🌍 My journey
 
 Returning from Dubai to Morocco gave me an opportunity to reconnect with my roots and explore a new professional direction.
