@@ -1,4 +1,8 @@
 # KHADIJA CHAHMOUD
+
+<p align="center">
+  <img src="public/assets/readme-banner.png" width="100%" alt="KHADIJA CHAHMOUD: Real, raw, &amp; human content for your brand." />
+</p>
 ### Content Creation · Social Media Management · Creative Storytelling
 
 <p align="center">
