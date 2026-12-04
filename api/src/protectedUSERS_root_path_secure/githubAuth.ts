@@ -6,6 +6,7 @@ const STATE_COOKIE = 'khadija_github_oauth_state';
 const SESSION_COOKIE = 'khadija_protected_user_session';
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 const STATE_MAX_AGE_SECONDS = 10 * 60;
+const ALLOWED_GITHUB_LOGINS = new Set(['khadijachahmoud']);
 
 type OAuthConfiguration = {
   clientId: string;
@@ -86,6 +87,10 @@ export function isValidOAuthState(cookieState: string | null, queryState: string
   const cookieBytes = Buffer.from(cookieState);
   const queryBytes = Buffer.from(queryState);
   return cookieBytes.length === queryBytes.length && timingSafeEqual(cookieBytes, queryBytes);
+}
+
+export function isAllowedGitHubLogin(login: string): boolean {
+  return ALLOWED_GITHUB_LOGINS.has(login.trim().toLowerCase());
 }
 
 function sendJson(response: ServerResponse, status: number, payload: unknown, headers: Record<string, string> = {}): void {
@@ -230,6 +235,11 @@ export async function completeGitHubLogin(
   if (!profile) {
     console.error('GitHub returned an invalid user profile.');
     redirect(response, protectedUsersUrl(configuration, 'github_login_failed'), [clearStateCookie()]);
+    return;
+  }
+
+  if (!isAllowedGitHubLogin(profile.login)) {
+    redirect(response, protectedUsersUrl(configuration, 'account_not_allowed'), [clearStateCookie()]);
     return;
   }
 

@@ -127,7 +127,11 @@ export default function ProtectedUsersPage() {
         </div>
 
         {authNotice && pageState !== 'signed-in' && (
-          <p className="protected-users-alert" role="alert">GitHub sign-in did not complete. Please try again.</p>
+          <p className="protected-users-alert" role="alert">
+            {authNotice === 'account_not_allowed'
+              ? 'Only KhadijaChahmoud can sign in to this site.'
+              : 'GitHub sign-in did not complete. Please try again.'}
+          </p>
         )}
         {errorMessage && <p className="protected-users-alert" role="alert">{errorMessage}</p>}
         {pageState === 'loading' && <p className="protected-users-status" role="status">Checking your sign-in…</p>}
